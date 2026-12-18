@@ -212,6 +212,9 @@ const List<Place> places = <Place>[
     x: 52,
     z: 98,
     radius: 14,
+    interiorPlate: 'art/int_bday.webp',
+    enterLabel: 'ادخل الحفلة',
+    hotspotLabel: 'اقطع التورتة',
   ),
   Place(
     id: 'tower',
@@ -220,6 +223,9 @@ const List<Place> places = <Place>[
     x: -118,
     z: 24,
     radius: 16,
+    interiorPlate: 'art/int_tower.webp',
+    enterLabel: 'اطلع البرج',
+    hotspotLabel: 'بص على القاهرة',
   ),
   Place(
     id: 'wed',
