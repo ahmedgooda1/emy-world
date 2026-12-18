@@ -1,0 +1,224 @@
+/// The twenty-two places of the Cairo map, with the coordinates and Arabic
+/// blurbs transcribed from the original browser build.
+class Place {
+  const Place({
+    required this.id,
+    required this.name,
+    required this.blurb,
+    required this.x,
+    required this.z,
+    required this.radius,
+    this.interiorPlate,
+    this.enterLabel,
+    this.hotspotLabel,
+  });
+
+  final String id;
+  final String name;
+  final String blurb;
+  final double x;
+  final double z;
+  final double radius;
+
+  /// Asset path of the painted interior plate, when the place has one.
+  final String? interiorPlate;
+  final String? enterLabel;
+  final String? hotspotLabel;
+
+  bool get hasInterior => interiorPlate != null;
+}
+
+const List<Place> places = <Place>[
+  Place(
+    id: 'cinema',
+    name: 'سينما ليدو',
+    blurb: 'قلب البلد. سينما ليدو على الطريق، والفيلم اللي معروض اسمه «حدوتة».',
+    x: 0,
+    z: -16,
+    radius: 14,
+    interiorPlate: 'art/int_cinema.webp',
+    enterLabel: 'ادخل القاعة',
+    hotspotLabel: 'اتفرج على «حدوتة»',
+  ),
+  Place(
+    id: 'gem',
+    name: 'المتحف المصري الكبير',
+    blurb: 'المتحف بواجهته العالية، والأهرامات وراه على طول.',
+    x: 86,
+    z: -64,
+    radius: 18,
+    interiorPlate: 'art/int_museum.webp',
+    enterLabel: 'ادخل القاعات',
+    hotspotLabel: 'شوف القناع الذهبي',
+  ),
+  Place(
+    id: 'pyramids',
+    name: 'الأهرامات',
+    blurb: 'تلات أهرام في الرملة، والقعدة هناك هادية والهوا حلو.',
+    x: 90,
+    z: -150,
+    radius: 30,
+    interiorPlate: 'art/int_pyramid.webp',
+    enterLabel: 'ادخل الهرم',
+    hotspotLabel: 'افتح حجرة الملك',
+  ),
+  Place(
+    id: 'mosque',
+    name: 'مسجد نوري خطاب',
+    blurb: 'مسجد نوري خطاب بقبته ومنارتين، وساحته واسعة.',
+    x: -56,
+    z: -26,
+    radius: 14,
+  ),
+  Place(
+    id: 'uni',
+    name: 'جامعة الأزهر',
+    blurb: 'جامعة الأزهر بأقواسها وأروقتها، والمدينة الجامعية جنبها.',
+    x: 45,
+    z: 56,
+    radius: 16,
+  ),
+  Place(
+    id: 'dorm',
+    name: 'المدينة الجامعية',
+    blurb: 'المدينة الجامعية: عمارة طويلة بنور وبلكونات وشبابيك كتير.',
+    x: 95,
+    z: 42,
+    radius: 14,
+  ),
+  Place(
+    id: 'ashrafco',
+    name: 'أشرفكو للدهانات',
+    blurb: 'أشرفكو للدهانات: مخزن وعلب ألوان ورشّة، وريحة بوية حلوة.',
+    x: 24,
+    z: 74,
+    radius: 12,
+  ),
+  Place(
+    id: 'villa',
+    name: 'فيلا إيمان',
+    blurb: 'البيت. فيلا واسعة بحوش وشجر وحمام سباحة، وإيمان قاعدة مستنياك.',
+    x: -58,
+    z: 70,
+    radius: 16,
+  ),
+  Place(
+    id: 'cafe',
+    name: 'كافيه إيمي',
+    blurb: 'كافيه إيمي على الناصية: طربيزات برة وقعدة هادية مع إيمي.',
+    x: -74,
+    z: 20,
+    radius: 12,
+  ),
+  Place(
+    id: 'park',
+    name: 'مدينة الملاهي',
+    blurb: 'مدينة الملاهي: عجلة كبيرة بتلف، كاروسيل، وقطار صغير بيلف حوالين الحديقة.',
+    x: -104,
+    z: -58,
+    radius: 20,
+  ),
+  Place(
+    id: 'mall',
+    name: 'مول إيمي',
+    blurb: 'مول إيمي: هدوم وإكسسوارات تلبّسها لإيمي وتغيّر شكلها.',
+    x: 26,
+    z: 130,
+    radius: 15,
+  ),
+  Place(
+    id: 'nile',
+    name: 'مرسى النيل',
+    blurb: 'مرسى النيل: فلوكة بشراع تلف بيها وتشوف المعالم من المية.',
+    x: 122,
+    z: 44,
+    radius: 14,
+  ),
+  Place(
+    id: 'party',
+    name: 'حفلة وسط البلد',
+    blurb: 'حفلة وسط البلد: مسرح وكشافات وحاجات ملوّنة، والدنيا بتبقى ليل.',
+    x: 0,
+    z: 40,
+    radius: 13,
+  ),
+  Place(
+    id: 'rest',
+    name: 'مطعم إيمي',
+    blurb: 'مطعم إيمي: افتح المطعم، استقبل الزباين، وخلّيه من مطعم صغير لمشهور.',
+    x: -40,
+    z: 128,
+    radius: 14,
+  ),
+  Place(
+    id: 'zoo',
+    name: 'حديقة الحيوانات',
+    blurb: 'حديقة الحيوانات: أسد وفيل وزرافة، تدخل وتتفرج وتطعمهم بإيدك.',
+    x: 80,
+    z: 124,
+    radius: 18,
+  ),
+  Place(
+    id: 'station',
+    name: 'محطة بنزين',
+    blurb: 'محطة بنزين: عبّي العربية واغسلها، والبنزين بيخلص من السواقة.',
+    x: -20,
+    z: 112,
+    radius: 16,
+  ),
+  Place(
+    id: 'bday',
+    name: 'عيد ميلاد إيمي',
+    blurb: 'حفلة عيد ميلاد إيمي: كعكة وشموع وهدايا وبالونات.',
+    x: 52,
+    z: 98,
+    radius: 14,
+  ),
+  Place(
+    id: 'tower',
+    name: 'برج القاهرة',
+    blurb: 'برج القاهرة: اطلع فوقه وشوف المدينة كلها من فوق.',
+    x: -118,
+    z: 24,
+    radius: 16,
+  ),
+  Place(
+    id: 'wed',
+    name: 'جنينة الفرح',
+    blurb: 'جنينة الفرح: كوشة وكراسي وورد، ومكان تقول فيه لإيمي اللي في قلبك.',
+    x: -104,
+    z: 150,
+    radius: 16,
+  ),
+  Place(
+    id: 'flat',
+    name: 'شقة أحمد',
+    blurb: 'شقتك انت. بتفرشها باللي بتجمعه من اللعبة.',
+    x: 60,
+    z: -40,
+    radius: 12,
+  ),
+  Place(
+    id: 'train',
+    name: 'محطة مصر',
+    blurb: 'محطة مصر: من هنا تركب القطر لإسكندرية، وتلف البحر والكورنيش وترجع.',
+    x: 100,
+    z: 80,
+    radius: 16,
+  ),
+  Place(
+    id: 'airport',
+    name: 'مطار القاهرة',
+    blurb: 'مطار القاهرة: من هنا تسافر إسكندرية وتشوف القلعة والمكتبة والكورنيش.',
+    x: 150,
+    z: 118,
+    radius: 20,
+  ),
+];
+
+Place? placeById(String id) {
+  for (final Place place in places) {
+    if (place.id == id) return place;
+  }
+  return null;
+}

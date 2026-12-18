@@ -1,0 +1,263 @@
+import 'dart:math' as math;
+
+import 'dart:ui' show Image;
+
+import 'package:flame/components.dart';
+import 'package:flame/experimental.dart';
+import 'package:flame/game.dart';
+import 'package:flame/sprite.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/painting.dart';
+
+import '../data/places.dart';
+import 'actors.dart';
+import 'scene.dart';
+
+class GoalInfo {
+  const GoalInfo({
+    required this.placeId,
+    required this.name,
+    required this.metres,
+    required this.bearing,
+  });
+
+  final String placeId;
+  final String name;
+  final double metres;
+
+  /// Radians clockwise from "straight up" on the map.
+  final double bearing;
+}
+
+/// The Flame surface: one painted plate, the player, Emy, and the proximity
+/// checks that drive the HUD.
+class WorldGame extends FlameGame {
+  WorldGame({
+    required this.move,
+    required this.running,
+    required this.nextStop,
+    required this.onGoal,
+    required this.onNearPlace,
+    required this.onZone,
+    required this.onPosition,
+    required this.startScene,
+    required this.startPosition,
+  });
+
+  final ValueNotifier<Offset> move;
+  final ValueNotifier<bool> running;
+  final Place? Function() nextStop;
+  final void Function(GoalInfo? goal) onGoal;
+  final void Function(String? placeId) onNearPlace;
+  final void Function(SceneZone? zone) onZone;
+  final void Function(double x, double z) onPosition;
+  final Scene startScene;
+  final Offset startPosition;
+
+  late Scene scene;
+  Actor? _player;
+  Actor? _emy;
+  SpriteComponent? _plate;
+  SpriteSheet? _playerSheet;
+  SpriteSheet? _emySheet;
+  Offset _units = Offset.zero;
+  Facing _facing = Facing.down;
+  double _goalClock = 0;
+  double _posClock = 0;
+  String? _nearId;
+  String? _zoneId;
+
+  Actor get player => _player!;
+
+  @override
+  Color backgroundColor() => const Color(0xFFE9E2D3);
+
+  @override
+  Future<void> onLoad() async {
+    _playerSheet = SpriteSheet(
+      image: await images.load('art/player.png'),
+      srcSize: Vector2(96, 128),
+    );
+    _emySheet = SpriteSheet(
+      image: await images.load('art/emy.png'),
+      srcSize: Vector2(96, 128),
+    );
+    await loadScene(startScene, spawn: startPosition);
+  }
+
+  double _zoomFor(Scene s) {
+    final double visibleUnits = 112;
+    final double byHeight = size.y / (visibleUnits * s.ppu);
+    if (byHeight.isFinite && byHeight > 0) return byHeight;
+    return 1.4;
+  }
+
+  Future<void> loadScene(Scene next, {Offset? spawn}) async {
+    final Offset where = spawn ?? Offset(next.spawnX, next.spawnZ);
+    final Image image = await images.load(next.plate);
+    scene = next;
+    _plate?.removeFromParent();
+    _player?.removeFromParent();
+    _emy?.removeFromParent();
+    _nearId = null;
+    _zoneId = null;
+    onNearPlace(null);
+    onZone(null);
+
+    final SpriteComponent plate = SpriteComponent.fromImage(
+      image,
+      size: Vector2(next.widthPx, next.heightPx),
+      position: Vector2.zero(),
+      anchor: Anchor.topLeft,
+      priority: -10,
+    );
+    _plate = plate;
+    world.add(plate);
+
+    final double height = 3.2 * next.ppu;
+    final Actor hero = Actor(
+      sheet: _playerSheet!,
+      position: next.toPixels(where.dx, where.dy),
+      height: height,
+    );
+    _player = hero;
+    world.add(hero);
+
+    final Actor companion = Actor(
+      sheet: _emySheet!,
+      position: next.toPixels(where.dx - 2, where.dy + 2),
+      height: height * 0.96,
+    );
+    _emy = companion;
+    world.add(companion);
+
+    _units = where;
+    camera.viewfinder.zoom = _zoomFor(next);
+    camera.viewfinder.position = hero.position.clone();
+    onPosition(where.dx, where.dy);
+  }
+
+  @override
+  void onGameResize(Vector2 size) {
+    super.onGameResize(size);
+    if (_player != null) camera.viewfinder.zoom = _zoomFor(scene);
+  }
+
+  @override
+  void update(double dt) {
+    super.update(dt);
+    final Actor? hero = _player;
+    if (hero == null) return;
+    final Offset direction = move.value;
+    final double length = direction.distance;
+    final double speed = running.value ? 20.0 : 9.0;
+
+    if (length > 0.08) {
+      final Offset unit = direction / length;
+      final double step = speed * dt;
+      final double nx =
+          (_units.dx + unit.dx * step).clamp(scene.minX + 4, scene.maxX - 4);
+      final double nz =
+          (_units.dy + unit.dy * step).clamp(scene.minZ + 4, scene.maxZ - 4);
+      _units = Offset(nx, nz);
+      hero.position = scene.toPixels(nx, nz);
+      if (unit.dx.abs() > unit.dy.abs()) {
+        _facing = unit.dx > 0 ? Facing.right : Facing.left;
+      } else {
+        _facing = unit.dy > 0 ? Facing.down : Facing.up;
+      }
+      hero.animate(dt, true, _facing);
+      _followCompanion(dt, speed);
+    } else {
+      hero.animate(dt, false, _facing);
+      final Actor? friend = _emy;
+      if (friend != null) friend.animate(dt, false, Facing.down);
+    }
+
+    camera.viewfinder.position = hero.position.clone();
+    if (!_loggedUpdate) {
+      _loggedUpdate = true;
+    }
+    _pollGoal(dt);
+    _pollProximity();
+    _pollPosition(dt);
+  }
+
+  void _followCompanion(double dt, double speed) {
+    final Actor? friend = _emy;
+    final Actor? hero = _player;
+    if (friend == null || hero == null) return;
+    final Vector2 target = hero.position + Vector2(-11, 5);
+    final Vector2 delta = target - friend.position;
+    if (delta.length < 5) return;
+    final Vector2 step =
+        delta.normalized() * math.min(delta.length, speed * 1.2 * scene.ppu * dt);
+    friend.position += step;
+  }
+
+  void _pollGoal(double dt) {
+    _goalClock += dt;
+    if (_goalClock < 0.12) return;
+    _goalClock = 0;
+    if (scene.id != cairoScene.id) {
+      onGoal(null);
+      return;
+    }
+    final Place? stop = nextStop();
+    if (stop == null) {
+      onGoal(null);
+      return;
+    }
+    final double dx = stop.x - _units.dx;
+    final double dz = stop.z - _units.dy;
+    onGoal(
+      GoalInfo(
+        placeId: stop.id,
+        name: stop.name,
+        metres: math.sqrt(dx * dx + dz * dz),
+        bearing: math.atan2(dx, -dz),
+      ),
+    );
+  }
+
+  void _pollProximity() {
+    if (scene.id == cairoScene.id) {
+      String? found;
+      double best = double.infinity;
+      for (final Place place in places) {
+        final double dx = place.x - _units.dx;
+        final double dz = place.z - _units.dy;
+        final double distance = math.sqrt(dx * dx + dz * dz);
+        if (distance < place.radius * 0.9 && distance < best) {
+          best = distance;
+          found = place.id;
+        }
+      }
+      if (found != _nearId) {
+        _nearId = found;
+        onNearPlace(found);
+      }
+      return;
+    }
+    SceneZone? found;
+    for (final SceneZone zone in scene.zones) {
+      final double dx = zone.x - _units.dx;
+      final double dz = zone.z - _units.dy;
+      if (math.sqrt(dx * dx + dz * dz) < zone.radius) {
+        found = zone;
+        break;
+      }
+    }
+    if (found?.id != _zoneId) {
+      _zoneId = found?.id;
+      onZone(found);
+    }
+  }
+
+  void _pollPosition(double dt) {
+    _posClock += dt;
+    if (_posClock < 0.5) return;
+    _posClock = 0;
+    onPosition(_units.dx, _units.dy);
+  }
+}
