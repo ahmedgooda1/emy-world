@@ -85,12 +85,14 @@ class WorldGame extends FlameGame {
 
   @override
   Future<void> onLoad() async {
+    // Emy is the hero: a 4-direction, 4-stride walk sheet.
     _playerSheet = SpriteSheet(
-      image: await images.load('art/player.png'),
-      srcSize: Vector2(96, 128),
+      image: await images.load('art/emy_walk.png'),
+      srcSize: Vector2(224, 288),
     );
+    // The friend who tags along: the smaller 3-frame sheet.
     _emySheet = SpriteSheet(
-      image: await images.load('art/emy.png'),
+      image: await images.load('art/player.png'),
       srcSize: Vector2(96, 128),
     );
     await loadScene(startScene, spawn: startPosition);
@@ -131,6 +133,7 @@ class WorldGame extends FlameGame {
       sheet: _playerSheet!,
       position: next.toPixels(where.dx, where.dy),
       height: height,
+      frames: 4,
     );
     _player = hero;
     world.add(hero);
