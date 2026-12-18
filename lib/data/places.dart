@@ -112,6 +112,7 @@ const List<Place> places = <Place>[
     x: 24,
     z: 74,
     radius: 12,
+    facadePlate: 'art/facade_ashrafco.webp',
   ),
   Place(
     id: 'villa',
