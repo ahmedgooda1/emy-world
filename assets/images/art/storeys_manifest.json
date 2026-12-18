@@ -1,0 +1,169 @@
+{
+ "note": "Upper-storey tiles and rooftop caps for the 3D street, painted to sit above the facade plates: same gouache style, palette, one sun from the upper left, same grain. Every tile opens and closes with a real horizontal band (cornice at the very top edge, string course at the very bottom edge) so stacking reads as a floor band. No text, signs, people, animals, UI or border in any of them.",
+ "tiles": [
+  {
+   "id": "stone3",
+   "title": "Downtown stone, 1930s",
+   "file": "assets/images/art/storeys/stone3.webp",
+   "width": 1122,
+   "height": 1402,
+   "aspect": "4:5",
+   "kind": "three storeys",
+   "detail": "dressed limestone, tall windows, iron balconies, stone quoins",
+   "tone": "warm cream",
+   "fits": [
+    "cinema",
+    "gem",
+    "uni",
+    "train",
+    "tower",
+    "ashrafco"
+   ],
+   "fits_note": "by tone: nearest match first"
+  },
+  {
+   "id": "apart70",
+   "title": "Seventies Cairo apartment",
+   "file": "assets/images/art/storeys/apart70.webp",
+   "width": 1122,
+   "height": 1402,
+   "aspect": "4:5",
+   "kind": "three storeys",
+   "detail": "faded plaster, louvred shutters, window AC units, mustard tile bands",
+   "tone": "faded cream with dusty blue-green",
+   "fits": [
+    "dorm",
+    "flat",
+    "station",
+    "rest"
+   ],
+   "fits_note": "by tone: nearest match first"
+  },
+  {
+   "id": "plaster3",
+   "title": "Old plaster",
+   "file": "assets/images/art/storeys/plaster3.webp",
+   "width": 1122,
+   "height": 1402,
+   "aspect": "4:5",
+   "kind": "three storeys",
+   "detail": "peeling ochre plaster, laundry lines, satellite dishes, mashrabiya screen",
+   "tone": "ochre",
+   "fits": [
+    "cafe",
+    "mosque",
+    "villa",
+    "bday",
+    "party"
+   ],
+   "fits_note": "by tone: nearest match first"
+  },
+  {
+   "id": "modern3",
+   "title": "Modern block",
+   "file": "assets/images/art/storeys/modern3.webp",
+   "width": 1122,
+   "height": 1402,
+   "aspect": "4:5",
+   "kind": "three storeys",
+   "detail": "clean render, glass balconies, cool cladding bands",
+   "tone": "pale grey, cooler tone",
+   "fits": [
+    "mall",
+    "airport",
+    "nile"
+   ],
+   "fits_note": "by tone: nearest match first"
+  },
+  {
+   "id": "nileside",
+   "title": "Nile-side sandstone",
+   "file": "assets/images/art/storeys/nileside.webp",
+   "width": 1122,
+   "height": 1402,
+   "aspect": "4:5",
+   "kind": "three storeys",
+   "detail": "honey sandstone, arched windows with deep reveals, carved surrounds",
+   "tone": "honey gold",
+   "fits": [
+    "nile",
+    "mosque",
+    "wed",
+    "pyramids",
+    "zoo"
+   ],
+   "fits_note": "by tone: nearest match first"
+  },
+  {
+   "id": "corner",
+   "title": "Narrow corner building",
+   "file": "assets/images/art/storeys/corner.webp",
+   "width": 1122,
+   "height": 1402,
+   "aspect": "4:5",
+   "kind": "three storeys",
+   "detail": "slim wedge, paired arched windows, small dome above the cornice",
+   "tone": "warm ochre",
+   "fits": [
+    "party",
+    "bday",
+    "wed",
+    "zoo",
+    "rest"
+   ],
+   "fits_note": "by tone: nearest match first"
+  }
+ ],
+ "caps": [
+  {
+   "id": "roof_cairo",
+   "title": "Cairo rooftop cap",
+   "file": "assets/images/art/storeys/roof_cairo.webp",
+   "width": 1536,
+   "height": 1024,
+   "aspect": "3:2",
+   "kind": "3:2 cap",
+   "detail": "old plaster parapet with stone coping, three water tanks, satellite dishes, ladder",
+   "tone": "ochre, warm",
+   "fits": [
+    "cinema",
+    "gem",
+    "pyramids",
+    "mosque",
+    "uni",
+    "dorm",
+    "ashrafco",
+    "villa",
+    "cafe",
+    "park",
+    "party",
+    "rest",
+    "zoo",
+    "station",
+    "bday",
+    "tower",
+    "wed",
+    "flat",
+    "train"
+   ],
+   "fits_note": "by tone: nearest match first"
+  },
+  {
+   "id": "roof_modern",
+   "title": "Modern rooftop cap",
+   "file": "assets/images/art/storeys/roof_modern.webp",
+   "width": 1536,
+   "height": 1024,
+   "aspect": "3:2",
+   "kind": "3:2 cap",
+   "detail": "pale render parapet with metal coping, stair hut, AC units, slim tank",
+   "tone": "pale grey, cool",
+   "fits": [
+    "mall",
+    "airport",
+    "nile"
+   ],
+   "fits_note": "by tone: nearest match first"
+  }
+ ]
+}
