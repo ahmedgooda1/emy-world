@@ -267,7 +267,13 @@ class _GameScreenState extends ConsumerState<GameScreen> with WidgetsBindingObse
     return Scaffold(
       body: Stack(
         children: <Widget>[
-          Positioned.fill(child: GameWidget(game: _game)),
+          Positioned.fill(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onPanUpdate: (DragUpdateDetails d) => _game.panBy(d.delta),
+              child: GameWidget(game: _game),
+            ),
+          ),
           Positioned(
             top: 0,
             left: 0,

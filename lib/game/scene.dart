@@ -39,6 +39,11 @@ class Scene {
     required this.visibleUnits,
     required this.heroHeight,
     this.zones = const <SceneZone>[],
+    this.floorNearZ,
+    this.floorFarZ,
+    this.floorNearHalf,
+    this.floorFarHalf,
+    this.floorCenterX,
   });
 
   final String id;
@@ -61,6 +66,39 @@ class Scene {
   /// room is 200 units tall, so the hero scales with the room instead.
   final double heroHeight;
   final List<SceneZone> zones;
+
+  /// Walkable floor. Null means the whole plate rectangle is walkable (the map
+  /// and the street facades). Interiors give a trapezoid: wide at the near
+  /// edge, narrow at the back wall, so she can never walk up a wall.
+  final double? floorNearZ;
+  final double? floorFarZ;
+  final double? floorNearHalf;
+  final double? floorFarHalf;
+  final double? floorCenterX;
+
+  double get floorNear => floorNearZ ?? maxZ - 4;
+  double get floorFar => floorFarZ ?? minZ + 4;
+  double get floorNearHalfW => floorNearHalf ?? (maxX - minX) / 2 - 4;
+  double get floorFarHalfW => floorFarHalf ?? (maxX - minX) / 2 - 4;
+  double get floorCenter => floorCenterX ?? (minX + maxX) / 2;
+
+  /// 0 at the back of the floor, 1 at the front edge.
+  double depthT(double z) {
+    final double span = floorNear - floorFar;
+    if (span <= 0) return 1;
+    return ((z - floorFar) / span).clamp(0.0, 1.0);
+  }
+
+  /// Puts a position back onto the walkable floor.
+  Offset clampToFloor(Offset p) {
+    final double z = p.dy.clamp(floorFar, floorNear);
+    final double t = depthT(z);
+    final double half = floorFarHalfW + (floorNearHalfW - floorFarHalfW) * t;
+    return Offset(p.dx.clamp(floorCenter - half, floorCenter + half), z);
+  }
+
+  /// Perspective cue: she reads smaller the further into the room she walks.
+  double scaleAt(double z) => 0.62 + 0.38 * depthT(z);
 
   double get widthPx => (maxX - minX) * ppu;
   double get heightPx => (maxZ - minZ) * ppu;
@@ -137,6 +175,11 @@ Scene interiorScene(Place place) {
     spawnZ: 62,
     visibleUnits: 200,
     heroHeight: 30,
+    floorNearZ: 88,
+    floorFarZ: -58,
+    floorNearHalf: 58,
+    floorFarHalf: 22,
+    floorCenterX: 0,
     zones: <SceneZone>[
       SceneZone(
         id: 'hotspot',

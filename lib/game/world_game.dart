@@ -70,6 +70,7 @@ class WorldGame extends FlameGame {
   SpriteSheet? _playerSheet;
   SpriteSheet? _emySheet;
   Offset _units = Offset.zero;
+  Vector2 _pan = Vector2.zero();
   Facing _facing = Facing.down;
   double _goalClock = 0;
   double _posClock = 0;
@@ -143,6 +144,7 @@ class WorldGame extends FlameGame {
     world.add(companion);
 
     _units = where;
+    _pan = Vector2.zero();
     camera.viewfinder.zoom = _zoomFor(next);
     _placeCamera();
     onPosition(where.dx, where.dy);
@@ -169,12 +171,13 @@ class WorldGame extends FlameGame {
     if (length > 0.08) {
       final Offset unit = direction / length;
       final double step = speed * dt;
-      final double nx =
-          (_units.dx + unit.dx * step).clamp(scene.minX + 4, scene.maxX - 4);
-      final double nz =
-          (_units.dy + unit.dy * step).clamp(scene.minZ + 4, scene.maxZ - 4);
-      _units = Offset(nx, nz);
-      hero.position = scene.toPixels(nx, nz);
+      final Offset next = scene.clampToFloor(
+        Offset(_units.dx + unit.dx * step, _units.dy + unit.dy * step),
+      );
+      _units = next;
+      hero.position = scene.toPixels(next.dx, next.dy);
+      // Walking cancels a manual pan: the camera goes back to following her.
+      _pan *= (1 - math.min(1.0, dt * 5));
       if (unit.dx.abs() > unit.dy.abs()) {
         _facing = unit.dx > 0 ? Facing.right : Facing.left;
       } else {
@@ -182,16 +185,42 @@ class WorldGame extends FlameGame {
       }
       hero.animate(dt, true, _facing);
       _followCompanion(dt, speed);
+      _applyDepth();
     } else {
       hero.animate(dt, false, _facing);
       final Actor? friend = _emy;
       if (friend != null) friend.animate(dt, false, Facing.down);
     }
 
+    _applyDepth();
     _placeCamera();
     _pollGoal(dt);
     _pollProximity();
     _pollPosition(dt);
+  }
+
+  /// Depth scale: both characters shrink as they walk away from the viewer.
+  void _applyDepth() {
+    final Actor? hero = _player;
+    final Actor? friend = _emy;
+    if (hero != null) {
+      final double h = scene.heroHeight * scene.ppu * scene.scaleAt(_units.dy);
+      if ((hero.size.y - h).abs() > 0.5) hero.size = Vector2(h * 0.75, h);
+    }
+    if (friend != null) {
+      final double h = scene.heroHeight *
+          scene.ppu *
+          scene.scaleAt(_units.dy + 5) *
+          0.96;
+      if ((friend.size.y - h).abs() > 0.5) friend.size = Vector2(h * 0.75, h);
+    }
+  }
+
+  /// Drag the screen to look around. The offset is dropped as soon as she walks.
+  void panBy(Offset screenDelta) {
+    final double zoom = camera.viewfinder.zoom;
+    if (!zoom.isFinite || zoom <= 0) return;
+    _pan += Vector2(screenDelta.dx, screenDelta.dy) / zoom;
   }
 
   /// Keeps the camera inside the painted plate, so no scene ever shows an
@@ -233,6 +262,8 @@ class WorldGame extends FlameGame {
           break;
       }
     }
+    cx += _pan.x;
+    cy += _pan.y;
     cx = (w > halfW * 2) ? cx.clamp(halfW, w - halfW) : w / 2;
     cy = (h > halfH * 2) ? cy.clamp(halfH, h - halfH) : h / 2;
     camera.viewfinder.zoom = zoom;
