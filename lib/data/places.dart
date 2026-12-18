@@ -234,6 +234,9 @@ const List<Place> places = <Place>[
     x: -104,
     z: 150,
     radius: 16,
+    interiorPlate: 'art/int_wed.webp',
+    enterLabel: 'ادخل الجنينة',
+    hotspotLabel: 'قولها',
   ),
   Place(
     id: 'flat',
