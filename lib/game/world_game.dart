@@ -201,12 +201,17 @@ class WorldGame extends FlameGame {
     final Actor? hero = _player;
     if (hero == null) return;
     hero.shown = !firstPerson.value;
-    final double zoom = _zoomFor(scene);
+    final double w = scene.widthPx;
+    final double h = scene.heightPx;
+    if (w <= 0 || h <= 0) return;
+    // Never leave a cream band past the edge of the art: the plate has to
+    // cover the viewport, then first person pushes in a little further.
+    final double fill = math.max(size.x / w, size.y / h);
+    double zoom = math.max(_zoomFor(scene), fill);
+    if (firstPerson.value) zoom *= 1.25;
     if (!zoom.isFinite || zoom <= 0) return;
     final double halfW = size.x / zoom / 2;
     final double halfH = size.y / zoom / 2;
-    final double w = scene.widthPx;
-    final double h = scene.heightPx;
     double cx = hero.position.x;
     double cy = hero.position.y;
     if (firstPerson.value) {
