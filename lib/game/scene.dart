@@ -83,7 +83,7 @@ const Scene cairoScene = Scene(
   spawnX: -58,
   spawnZ: 86,
   visibleUnits: 72,
-  heroHeight: 1.8,
+  heroHeight: 2.4,
 );
 
 /// The street-level facade view: the building head-on, the pavement in front of
@@ -101,7 +101,7 @@ Scene facadeScene(Place place) {
     spawnX: 0,
     spawnZ: 78,
     visibleUnits: 170,
-    heroHeight: 26,
+    heroHeight: 34,
     zones: <SceneZone>[
       SceneZone(
         id: 'enter',
@@ -136,7 +136,7 @@ Scene interiorScene(Place place) {
     spawnX: 0,
     spawnZ: 62,
     visibleUnits: 200,
-    heroHeight: 22,
+    heroHeight: 30,
     zones: <SceneZone>[
       SceneZone(
         id: 'hotspot',

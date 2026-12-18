@@ -35,6 +35,7 @@ class _GameScreenState extends ConsumerState<GameScreen> with WidgetsBindingObse
   final ValueNotifier<String?> _near = ValueNotifier<String?>(null);
   final ValueNotifier<SceneZone?> _zone = ValueNotifier<SceneZone?>(null);
   final ValueNotifier<bool> _savedFlash = ValueNotifier<bool>(false);
+  final ValueNotifier<bool> _firstPerson = ValueNotifier<bool>(false);
 
   late final WorldGame _game;
   late GameState _start;
@@ -55,6 +56,7 @@ class _GameScreenState extends ConsumerState<GameScreen> with WidgetsBindingObse
     _game = WorldGame(
       move: _move,
       running: _running,
+      firstPerson: _firstPerson,
       nextStop: () => ref.read(gameControllerProvider.notifier).nextStop,
       onGoal: (GoalInfo? goal) => _goal.value = goal,
       onNearPlace: (String? id) => _near.value = id,
@@ -113,6 +115,7 @@ class _GameScreenState extends ConsumerState<GameScreen> with WidgetsBindingObse
     _near.dispose();
     _zone.dispose();
     _savedFlash.dispose();
+    _firstPerson.dispose();
     super.dispose();
   }
 
@@ -169,6 +172,39 @@ class _GameScreenState extends ConsumerState<GameScreen> with WidgetsBindingObse
         ? const Offset(-58, 86)
         : Offset(place.x, place.z + place.radius + 4);
     await _game.loadScene(cairoScene, spawn: spawn);
+  }
+
+  /// Jump straight to a place from the menu, landing in the same state walking
+  /// there would: its facade if it has one, otherwise the map at its entrance.
+  Future<void> _goToPlace(Place place) async {
+    final GameController controller = ref.read(gameControllerProvider.notifier);
+    controller.setInterior(null);
+    if (place.hasFacade) {
+      _facadeId = place.id;
+      await _game.loadScene(facadeScene(place), spawn: const Offset(0, 78));
+    } else {
+      _facadeId = null;
+      await _game.loadScene(
+        cairoScene,
+        spawn: Offset(place.x, place.z + place.radius + 4),
+      );
+    }
+    _flashSaved();
+  }
+
+  Future<void> _openPlacesMenu() async {
+    final Place? picked = await showModalBottomSheet<Place>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (BuildContext context) => const _PlacesSheet(),
+    );
+    if (!mounted || picked == null) return;
+    await _goToPlace(picked);
+  }
+
+  void _toggleCamera() {
+    _firstPerson.value = !_firstPerson.value;
   }
 
   Future<void> _useZone(SceneZone zone) async {
@@ -304,6 +340,34 @@ class _GameScreenState extends ConsumerState<GameScreen> with WidgetsBindingObse
             ),
           ),
           Positioned(
+            right: 18,
+            bottom: 104,
+            child: SafeArea(
+              top: false,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  ValueListenableBuilder<bool>(
+                    valueListenable: _firstPerson,
+                    builder: (BuildContext context, bool fp, _) => _RoundButton(
+                      icon: fp
+                          ? Icons.visibility_rounded
+                          : Icons.remove_red_eye_outlined,
+                      tooltip: fp ? S.cameraFirst : S.cameraBehind,
+                      onTap: _toggleCamera,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  _RoundButton(
+                    icon: Icons.map_rounded,
+                    tooltip: S.placesTitle,
+                    onTap: () => unawaited(_openPlacesMenu()),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Positioned(
             left: 0,
             right: 0,
             bottom: 0,
@@ -371,6 +435,133 @@ class _GameScreenState extends ConsumerState<GameScreen> with WidgetsBindingObse
           },
         );
       },
+    );
+  }
+}
+
+class _RoundButton extends StatelessWidget {
+  const _RoundButton({
+    required this.icon,
+    required this.tooltip,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String tooltip;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: tooltip,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(999),
+          child: Container(
+            width: 52,
+            height: 52,
+            decoration: BoxDecoration(
+              color: const Color(0xF2FFF6E2),
+              shape: BoxShape.circle,
+              boxShadow: const <BoxShadow>[
+                BoxShadow(
+                  color: Color(0x381E180E),
+                  blurRadius: 18,
+                  offset: Offset(0, 8),
+                ),
+              ],
+            ),
+            child: Icon(icon, size: 24, color: EmyColors.inkSoft),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PlacesSheet extends StatelessWidget {
+  const _PlacesSheet();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.all(10),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
+      decoration: BoxDecoration(
+        color: EmyColors.cream,
+        borderRadius: BorderRadius.circular(28),
+        boxShadow: const <BoxShadow>[
+          BoxShadow(color: Color(0x401E180E), blurRadius: 30, offset: Offset(0, 12)),
+        ],
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Container(
+            width: 46,
+            height: 5,
+            decoration: BoxDecoration(
+              color: const Color(0x331E180E),
+              borderRadius: BorderRadius.circular(999),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            S.placesTitle,
+            style: const TextStyle(
+              color: EmyColors.inkSoft,
+              fontSize: 19,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            S.placesHint,
+            style: const TextStyle(color: Color(0x991E180E), fontSize: 13),
+          ),
+          const SizedBox(height: 10),
+          Flexible(
+            child: ListView.separated(
+              shrinkWrap: true,
+              itemCount: places.length,
+              separatorBuilder: (BuildContext context, int i) => const Divider(
+                height: 1,
+                color: Color(0x141E180E),
+              ),
+              itemBuilder: (BuildContext context, int i) {
+                final Place place = places[i];
+                return ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(
+                    place.name,
+                    style: const TextStyle(
+                      color: EmyColors.inkSoft,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 16,
+                    ),
+                  ),
+                  subtitle: Text(
+                    place.blurb,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(color: Color(0x991E180E), fontSize: 12),
+                  ),
+                  trailing: Icon(
+                    place.hasFacade
+                        ? Icons.storefront_rounded
+                        : Icons.place_rounded,
+                    color: EmyColors.roseDeep,
+                    size: 20,
+                  ),
+                  onTap: () => Navigator.of(context).pop(place),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

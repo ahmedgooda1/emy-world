@@ -32,6 +32,11 @@ class S {
   static const String placeSheetStop = 'محطة الجولة';
 
   // interiors
+  static const String placesTitle = 'الأماكن';
+  static const String placesHint = 'دوس على أي مكان تروحله على طول.';
+  static const String cameraFirst = 'من قدام';
+  static const String cameraBehind = 'من ورا';
+
   static const String exitDoor = 'اخرج برة';
   static const String insideHint = 'امشي على الهدف اللي جوّه.';
 

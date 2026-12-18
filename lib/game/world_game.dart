@@ -34,6 +34,7 @@ class WorldGame extends FlameGame {
   WorldGame({
     required this.move,
     required this.running,
+    required this.firstPerson,
     required this.nextStop,
     required this.onGoal,
     required this.onNearPlace,
@@ -46,6 +47,10 @@ class WorldGame extends FlameGame {
 
   final ValueNotifier<Offset> move;
   final ValueNotifier<bool> running;
+
+  /// True while the player has switched to the first-person camera: the hero
+  /// sprite is hidden, the zoom tightens and the camera sits at her eye line.
+  final ValueNotifier<bool> firstPerson;
   final Place? Function() nextStop;
   final void Function(GoalInfo? goal) onGoal;
   final void Function(String? placeId) onNearPlace;
@@ -91,7 +96,8 @@ class WorldGame extends FlameGame {
   }
 
   double _zoomFor(Scene s) {
-    final double byHeight = size.y / (s.visibleUnits * s.ppu);
+    final double byHeight =
+        size.y / (s.visibleUnits * s.ppu) * (firstPerson.value ? 1.9 : 1.0);
     if (byHeight.isFinite && byHeight > 0) return byHeight;
     return 1.4;
   }
@@ -194,6 +200,7 @@ class WorldGame extends FlameGame {
   void _placeCamera() {
     final Actor? hero = _player;
     if (hero == null) return;
+    hero.visible = !firstPerson.value;
     final double zoom = _zoomFor(scene);
     if (!zoom.isFinite || zoom <= 0) return;
     final double halfW = size.x / zoom / 2;
@@ -202,6 +209,25 @@ class WorldGame extends FlameGame {
     final double h = scene.heightPx;
     double cx = hero.position.x;
     double cy = hero.position.y;
+    if (firstPerson.value) {
+      // Sit the view at her eye line and a little ahead, so the plate reads
+      // like standing there rather than looking down at her.
+      cy -= scene.heroHeight * scene.ppu * 0.55;
+      switch (_facing) {
+        case Facing.up:
+          cy -= scene.heroHeight * scene.ppu * 0.4;
+          break;
+        case Facing.down:
+          cy += scene.heroHeight * scene.ppu * 0.4;
+          break;
+        case Facing.left:
+          cx -= scene.heroHeight * scene.ppu * 0.4;
+          break;
+        case Facing.right:
+          cx += scene.heroHeight * scene.ppu * 0.4;
+          break;
+      }
+    }
     cx = (w > halfW * 2) ? cx.clamp(halfW, w - halfW) : w / 2;
     cy = (h > halfH * 2) ? cy.clamp(halfH, h - halfH) : h / 2;
     camera.viewfinder.position = Vector2(cx, cy);
