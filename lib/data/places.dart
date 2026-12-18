@@ -66,6 +66,9 @@ const List<Place> places = <Place>[
     id: 'mosque',
     name: 'مسجد نوري خطاب',
     blurb: 'مسجد نوري خطاب بقبته ومنارتين، وساحته واسعة.',
+    interiorPlate: 'art/int_mosque.webp',
+    enterLabel: 'ادخل الجامع',
+    hotspotLabel: 'اقرا الفاتحة',
     x: -56,
     z: -26,
     radius: 14,
@@ -105,6 +108,9 @@ const List<Place> places = <Place>[
   Place(
     id: 'cafe',
     name: 'كافيه إيمي',
+    interiorPlate: 'art/int_cafe.webp',
+    enterLabel: 'اقعد في الكافيه',
+    hotspotLabel: 'اشرب شاي بالنعناع',
     blurb: 'كافيه إيمي على الناصية: طربيزات برة وقعدة هادية مع إيمي.',
     x: -74,
     z: 20,
@@ -138,8 +144,9 @@ const List<Place> places = <Place>[
     id: 'party',
     name: 'حفلة وسط البلد',
     blurb: 'حفلة وسط البلد: مسرح وكشافات وحاجات ملوّنة، والدنيا بتبقى ليل.',
-    x: 0,
-    z: 40,
+    // Moved to the painted tent on the plate (was 0, 40).
+    x: 9,
+    z: 16,
     radius: 13,
   ),
   Place(
@@ -193,6 +200,9 @@ const List<Place> places = <Place>[
   Place(
     id: 'flat',
     name: 'شقة أحمد',
+    interiorPlate: 'art/int_flat.webp',
+    enterLabel: 'اطلع الشقة',
+    hotspotLabel: 'اتفرج على الصور',
     blurb: 'شقتك انت. بتفرشها باللي بتجمعه من اللعبة.',
     x: 60,
     z: -40,

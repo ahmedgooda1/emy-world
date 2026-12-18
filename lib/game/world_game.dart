@@ -85,8 +85,7 @@ class WorldGame extends FlameGame {
   }
 
   double _zoomFor(Scene s) {
-    final double visibleUnits = 112;
-    final double byHeight = size.y / (visibleUnits * s.ppu);
+    final double byHeight = size.y / (s.visibleUnits * s.ppu);
     if (byHeight.isFinite && byHeight > 0) return byHeight;
     return 1.4;
   }
@@ -113,7 +112,7 @@ class WorldGame extends FlameGame {
     _plate = plate;
     world.add(plate);
 
-    final double height = 3.2 * next.ppu;
+    final double height = next.heroHeight * next.ppu;
     final Actor hero = Actor(
       sheet: _playerSheet!,
       position: next.toPixels(where.dx, where.dy),

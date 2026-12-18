@@ -36,6 +36,8 @@ class Scene {
     required this.maxZ,
     required this.spawnX,
     required this.spawnZ,
+    required this.visibleUnits,
+    required this.heroHeight,
     this.zones = const <SceneZone>[],
   });
 
@@ -50,6 +52,14 @@ class Scene {
   final double maxZ;
   final double spawnX;
   final double spawnZ;
+
+  /// World units of scene height the camera shows. Sets the zoom.
+  final double visibleUnits;
+
+  /// The hero's height in this scene's units. The map is metric (a person is
+  /// 1.8 units beside 18-unit blocks); interiors use a backdrop where the whole
+  /// room is 200 units tall, so the hero scales with the room instead.
+  final double heroHeight;
   final List<SceneZone> zones;
 
   double get widthPx => (maxX - minX) * ppu;
@@ -72,6 +82,8 @@ const Scene cairoScene = Scene(
   maxZ: 151,
   spawnX: -58,
   spawnZ: 86,
+  visibleUnits: 72,
+  heroHeight: 1.8,
 );
 
 /// Interiors share one room geometry; only the plate, the hotspot and its label
@@ -87,6 +99,8 @@ Scene interiorScene(Place place) {
     maxZ: 100,
     spawnX: 0,
     spawnZ: 62,
+    visibleUnits: 200,
+    heroHeight: 22,
     zones: <SceneZone>[
       SceneZone(
         id: 'hotspot',
