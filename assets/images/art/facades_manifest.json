@@ -1,0 +1,198 @@
+{
+ "note": "Painted street-level facade plates for عالم إيمي, warm cinematic direction. Aspect 4:5. Arabic names composited by code with Tajawal-Bold (RTL), never painted by the image model.",
+ "aspect": "4:5",
+ "entries": [
+  {
+   "id": "cinema",
+   "name": "سينما ليدو",
+   "file": "assets/images/art/facade_cinema.webp",
+   "width": 960,
+   "height": 1200,
+   "status": "existing"
+  },
+  {
+   "id": "gem",
+   "name": "المتحف المصري الكبير",
+   "file": "assets/images/art/facade_museum.webp",
+   "width": 960,
+   "height": 1200,
+   "status": "existing",
+   "note": "the plate already in the repo is named facade_museum.webp"
+  },
+  {
+   "id": "pyramids",
+   "name": "الأهرامات",
+   "file": "assets/images/art/facade_pyramids.webp",
+   "width": 960,
+   "height": 1200,
+   "status": "existing"
+  },
+  {
+   "id": "mosque",
+   "name": "مسجد نوري خطاب",
+   "file": "assets/images/art/facade_mosque.webp",
+   "width": 960,
+   "height": 1200,
+   "status": "existing"
+  },
+  {
+   "id": "uni",
+   "name": "جامعة الأزهر",
+   "file": "assets/images/art/facade_uni.webp",
+   "width": 960,
+   "height": 1200,
+   "status": "existing"
+  },
+  {
+   "id": "dorm",
+   "name": "المدينة الجامعية",
+   "file": "assets/images/art/facade_dorm.webp",
+   "width": 960,
+   "height": 1200,
+   "status": "existing"
+  },
+  {
+   "id": "ashrafco",
+   "name": "أشرفكو للدهانات",
+   "file": "assets/images/art/facade_ashrafco.webp",
+   "width": 960,
+   "height": 1200,
+   "status": "existing"
+  },
+  {
+   "id": "villa",
+   "name": "فيلا إيمان",
+   "file": "assets/images/art/facade_villa.webp",
+   "width": 1122,
+   "height": 1402,
+   "sign_style": "brass",
+   "status": "new"
+  },
+  {
+   "id": "cafe",
+   "name": "كافيه إيمي",
+   "file": "assets/images/art/facade_cafe.webp",
+   "width": 1122,
+   "height": 1402,
+   "sign_style": "wood",
+   "status": "new"
+  },
+  {
+   "id": "park",
+   "name": "مدينة الملاهي",
+   "file": "assets/images/art/facade_park.webp",
+   "width": 1122,
+   "height": 1402,
+   "sign_style": "fun",
+   "status": "new"
+  },
+  {
+   "id": "mall",
+   "name": "مول إيمي",
+   "file": "assets/images/art/facade_mall.webp",
+   "width": 1122,
+   "height": 1402,
+   "sign_style": "blue",
+   "status": "new"
+  },
+  {
+   "id": "nile",
+   "name": "مرسى النيل",
+   "file": "assets/images/art/facade_nile.webp",
+   "width": 1122,
+   "height": 1402,
+   "sign_style": "blue",
+   "status": "new"
+  },
+  {
+   "id": "party",
+   "name": "حفلة وسط البلد",
+   "file": "assets/images/art/facade_party.webp",
+   "width": 1122,
+   "height": 1402,
+   "sign_style": "marquee",
+   "status": "new"
+  },
+  {
+   "id": "rest",
+   "name": "مطعم إيمي",
+   "file": "assets/images/art/facade_rest.webp",
+   "width": 1122,
+   "height": 1402,
+   "sign_style": "woodr",
+   "status": "new"
+  },
+  {
+   "id": "zoo",
+   "name": "حديقة الحيوانات",
+   "file": "assets/images/art/facade_zoo.webp",
+   "width": 1122,
+   "height": 1402,
+   "sign_style": "woodg",
+   "status": "new"
+  },
+  {
+   "id": "station",
+   "name": "محطة بنزين",
+   "file": "assets/images/art/facade_station.webp",
+   "width": 1122,
+   "height": 1402,
+   "sign_style": "enamel",
+   "status": "new"
+  },
+  {
+   "id": "bday",
+   "name": "عيد ميلاد إيمي",
+   "file": "assets/images/art/facade_bday.webp",
+   "width": 1122,
+   "height": 1402,
+   "sign_style": "fun",
+   "status": "new"
+  },
+  {
+   "id": "tower",
+   "name": "برج القاهرة",
+   "file": "assets/images/art/facade_tower.webp",
+   "width": 1122,
+   "height": 1402,
+   "sign_style": "brass",
+   "status": "new"
+  },
+  {
+   "id": "wed",
+   "name": "جنينة الفرح",
+   "file": "assets/images/art/facade_wed.webp",
+   "width": 1122,
+   "height": 1402,
+   "sign_style": "stone",
+   "status": "new"
+  },
+  {
+   "id": "flat",
+   "name": "شقة أحمد",
+   "file": "assets/images/art/facade_flat.webp",
+   "width": 1122,
+   "height": 1402,
+   "sign_style": "brass",
+   "status": "new"
+  },
+  {
+   "id": "train",
+   "name": "محطة مصر",
+   "file": "assets/images/art/facade_train.webp",
+   "width": 1122,
+   "height": 1402,
+   "sign_style": "stone",
+   "status": "new"
+  },
+  {
+   "id": "airport",
+   "name": "مطار القاهرة",
+   "file": "assets/images/art/facade_airport.webp",
+   "width": 1122,
+   "height": 1402,
+   "sign_style": "enamel",
+   "status": "new"
+  }
+ ]
+}
