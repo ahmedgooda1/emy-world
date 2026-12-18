@@ -230,6 +230,7 @@ class WorldGame extends FlameGame {
     }
     cx = (w > halfW * 2) ? cx.clamp(halfW, w - halfW) : w / 2;
     cy = (h > halfH * 2) ? cy.clamp(halfH, h - halfH) : h / 2;
+    camera.viewfinder.zoom = zoom;
     camera.viewfinder.position = Vector2(cx, cy);
   }
 
