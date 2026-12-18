@@ -201,6 +201,9 @@ const List<Place> places = <Place>[
     x: -20,
     z: 112,
     radius: 16,
+    interiorPlate: 'art/int_station.webp',
+    enterLabel: 'اقعد في المحطة',
+    hotspotLabel: 'اغسل العربية',
   ),
   Place(
     id: 'bday',
