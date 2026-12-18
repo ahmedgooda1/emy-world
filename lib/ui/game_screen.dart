@@ -349,17 +349,15 @@ class _GameScreenState extends ConsumerState<GameScreen> with WidgetsBindingObse
                 children: <Widget>[
                   ValueListenableBuilder<bool>(
                     valueListenable: _firstPerson,
-                    builder: (BuildContext context, bool fp, _) => _RoundButton(
-                      icon: fp
-                          ? Icons.visibility_rounded
-                          : Icons.remove_red_eye_outlined,
+                    builder: (BuildContext context, bool fp, _) => _HudPill(
+                      label: fp ? S.cameraFirst : S.cameraBehind,
                       tooltip: fp ? S.cameraFirst : S.cameraBehind,
                       onTap: _toggleCamera,
                     ),
                   ),
-                  const SizedBox(height: 12),
-                  _RoundButton(
-                    icon: Icons.map_rounded,
+                  const SizedBox(height: 10),
+                  _HudPill(
+                    label: S.placesTitle,
                     tooltip: S.placesTitle,
                     onTap: () => unawaited(_openPlacesMenu()),
                   ),
@@ -439,14 +437,14 @@ class _GameScreenState extends ConsumerState<GameScreen> with WidgetsBindingObse
   }
 }
 
-class _RoundButton extends StatelessWidget {
-  const _RoundButton({
-    required this.icon,
+class _HudPill extends StatelessWidget {
+  const _HudPill({
+    required this.label,
     required this.tooltip,
     required this.onTap,
   });
 
-  final IconData icon;
+  final String label;
   final String tooltip;
   final VoidCallback onTap;
 
@@ -460,11 +458,10 @@ class _RoundButton extends StatelessWidget {
           onTap: onTap,
           borderRadius: BorderRadius.circular(999),
           child: Container(
-            width: 52,
-            height: 52,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             decoration: BoxDecoration(
               color: const Color(0xF2FFF6E2),
-              shape: BoxShape.circle,
+              borderRadius: BorderRadius.circular(999),
               boxShadow: const <BoxShadow>[
                 BoxShadow(
                   color: Color(0x381E180E),
@@ -473,7 +470,14 @@ class _RoundButton extends StatelessWidget {
                 ),
               ],
             ),
-            child: Icon(icon, size: 24, color: EmyColors.inkSoft),
+            child: Text(
+              label,
+              style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+                color: EmyColors.inkSoft,
+              ),
+            ),
           ),
         ),
       ),
