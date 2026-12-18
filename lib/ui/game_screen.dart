@@ -42,6 +42,7 @@ class _GameScreenState extends ConsumerState<GameScreen> with WidgetsBindingObse
   Timer? _flashTimer;
   String? _toast;
   bool _completionShown = false;
+  String? _facadeId;
 
   @override
   void initState() {
@@ -57,6 +58,7 @@ class _GameScreenState extends ConsumerState<GameScreen> with WidgetsBindingObse
       nextStop: () => ref.read(gameControllerProvider.notifier).nextStop,
       onGoal: (GoalInfo? goal) => _goal.value = goal,
       onNearPlace: (String? id) => _near.value = id,
+      onStepInto: (String id) => unawaited(_stepIntoFacade(id)),
       onZone: (SceneZone? zone) => _zone.value = zone,
       onPosition: (double x, double z) =>
           ref.read(gameControllerProvider.notifier).rememberPosition(x, z),
@@ -148,7 +150,41 @@ class _GameScreenState extends ConsumerState<GameScreen> with WidgetsBindingObse
     }
   }
 
+  /// Walked up to a building: drop to street level and show its facade.
+  Future<void> _stepIntoFacade(String placeId) async {
+    if (_game.scene.id.startsWith('facade:') ||
+        _game.scene.id.startsWith('interior:')) {
+      return;
+    }
+    final Place? place = placeById(placeId);
+    if (place == null || !place.hasFacade) return;
+    _facadeId = place.id;
+    await _game.loadScene(facadeScene(place), spawn: const Offset(0, 78));
+  }
+
+  Future<void> _leaveFacade() async {
+    final Place? place = _facadeId == null ? null : placeById(_facadeId!);
+    _facadeId = null;
+    final Offset spawn = place == null
+        ? const Offset(-58, 86)
+        : Offset(place.x, place.z + place.radius + 4);
+    await _game.loadScene(cairoScene, spawn: spawn);
+  }
+
   Future<void> _useZone(SceneZone zone) async {
+    if (_game.scene.id.startsWith('facade:')) {
+      if (zone.isDoor) {
+        await _leaveFacade();
+        return;
+      }
+      final Place? place = _facadeId == null ? null : placeById(_facadeId!);
+      if (place != null && place.hasInterior) {
+        ref.read(gameControllerProvider.notifier).setInterior(place.id);
+        await _game.loadScene(interiorScene(place), spawn: const Offset(0, 62));
+        _flashSaved();
+      }
+      return;
+    }
     if (zone.isDoor) {
       await _exitInterior();
       return;
@@ -169,6 +205,12 @@ class _GameScreenState extends ConsumerState<GameScreen> with WidgetsBindingObse
     final Place? place =
         current.interiorPlaceId == null ? null : placeById(current.interiorPlaceId!);
     ref.read(gameControllerProvider.notifier).setInterior(null);
+    if (place != null && place.hasFacade) {
+      _facadeId = place.id;
+      await _game.loadScene(facadeScene(place), spawn: const Offset(0, 78));
+      _flashSaved();
+      return;
+    }
     final Offset spawn = place == null
         ? const Offset(-58, 86)
         : Offset(place.x, place.z + place.radius + 4);

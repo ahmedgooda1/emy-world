@@ -86,6 +86,42 @@ const Scene cairoScene = Scene(
   heroHeight: 1.8,
 );
 
+/// The street-level facade view: the building head-on, the pavement in front of
+/// it, and Emy standing there at a person's height. The middle layer between
+/// the map and the interior.
+Scene facadeScene(Place place) {
+  return Scene(
+    id: 'facade:${place.id}',
+    plate: place.facadePlate!,
+    ppu: 6,
+    minX: -80,
+    maxX: 80,
+    minZ: -100,
+    maxZ: 100,
+    spawnX: 0,
+    spawnZ: 78,
+    visibleUnits: 170,
+    heroHeight: 26,
+    zones: <SceneZone>[
+      SceneZone(
+        id: 'enter',
+        label: place.enterLabel ?? 'ادخل',
+        x: 0,
+        z: 54,
+        radius: 18,
+      ),
+      const SceneZone(
+        id: 'back',
+        label: 'ارجع للخريطة',
+        x: 0,
+        z: 96,
+        radius: 9,
+        isDoor: true,
+      ),
+    ],
+  );
+}
+
 /// Interiors share one room geometry; only the plate, the hotspot and its label
 /// change per place.
 Scene interiorScene(Place place) {

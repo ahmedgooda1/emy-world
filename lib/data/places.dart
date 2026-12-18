@@ -9,6 +9,7 @@ class Place {
     required this.z,
     required this.radius,
     this.interiorPlate,
+    this.facadePlate,
     this.enterLabel,
     this.hotspotLabel,
   });
@@ -22,10 +23,16 @@ class Place {
 
   /// Asset path of the painted interior plate, when the place has one.
   final String? interiorPlate;
+
+  /// Asset path of the painted street-level facade plate, when the place has
+  /// one. The facade layer sits between the map and the interior: you walk up
+  /// to the building, see it head-on, then step inside.
+  final String? facadePlate;
   final String? enterLabel;
   final String? hotspotLabel;
 
   bool get hasInterior => interiorPlate != null;
+  bool get hasFacade => facadePlate != null;
 }
 
 const List<Place> places = <Place>[
@@ -37,6 +44,7 @@ const List<Place> places = <Place>[
     z: -16,
     radius: 14,
     interiorPlate: 'art/int_cinema.webp',
+    facadePlate: 'art/facade_cinema.webp',
     enterLabel: 'ادخل القاعة',
     hotspotLabel: 'اتفرج على «حدوتة»',
   ),

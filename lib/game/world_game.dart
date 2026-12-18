@@ -37,6 +37,7 @@ class WorldGame extends FlameGame {
     required this.nextStop,
     required this.onGoal,
     required this.onNearPlace,
+    required this.onStepInto,
     required this.onZone,
     required this.onPosition,
     required this.startScene,
@@ -48,6 +49,10 @@ class WorldGame extends FlameGame {
   final Place? Function() nextStop;
   final void Function(GoalInfo? goal) onGoal;
   final void Function(String? placeId) onNearPlace;
+
+  /// Fires once when the player walks right up to a building that has a facade
+  /// plate: the camera drops to street level in the facade layer.
+  final void Function(String placeId) onStepInto;
   final void Function(SceneZone? zone) onZone;
   final void Function(double x, double z) onPosition;
   final Scene startScene;
@@ -65,6 +70,7 @@ class WorldGame extends FlameGame {
   double _posClock = 0;
   String? _nearId;
   String? _zoneId;
+  String? _stepId;
 
   Actor get player => _player!;
 
@@ -99,6 +105,7 @@ class WorldGame extends FlameGame {
     _emy?.removeFromParent();
     _nearId = null;
     _zoneId = null;
+    _stepId = null;
     onNearPlace(null);
     onZone(null);
 
@@ -230,7 +237,18 @@ class WorldGame extends FlameGame {
       }
       if (found != _nearId) {
         _nearId = found;
+        _stepId = null;
         onNearPlace(found);
+      }
+      if (found != null) {
+        final Place? place = placeById(found);
+        if (place != null &&
+            place.hasFacade &&
+            best < place.radius * 0.5 &&
+            _stepId != place.id) {
+          _stepId = place.id;
+          onStepInto(place.id);
+        }
       }
       return;
     }
