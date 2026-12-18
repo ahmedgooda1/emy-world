@@ -97,6 +97,7 @@ const List<Place> places = <Place>[
     id: 'dorm',
     name: 'المدينة الجامعية',
     interiorPlate: 'art/int_dorm.webp',
+    facadePlate: 'art/facade_dorm.webp',
     enterLabel: 'ادخل الأوضة',
     hotspotLabel: 'ذاكر شوية',
     blurb: 'المدينة الجامعية: عمارة طويلة بنور وبلكونات وشبابيك كتير.',
