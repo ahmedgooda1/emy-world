@@ -268,6 +268,9 @@ const List<Place> places = <Place>[
     x: 150,
     z: 118,
     radius: 20,
+    interiorPlate: 'art/int_airport.webp',
+    enterLabel: 'ادخل الصالة',
+    hotspotLabel: 'اطلع الطيارة',
   ),
 ];
 
