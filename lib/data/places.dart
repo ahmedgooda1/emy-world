@@ -91,6 +91,7 @@ const List<Place> places = <Place>[
     x: 45,
     z: 56,
     radius: 16,
+    facadePlate: 'art/facade_uni.webp',
   ),
   Place(
     id: 'dorm',
@@ -256,6 +257,9 @@ const List<Place> places = <Place>[
     x: 100,
     z: 80,
     radius: 16,
+    interiorPlate: 'art/int_train.webp',
+    enterLabel: 'اقعد في المحطة',
+    hotspotLabel: 'اركب القطر',
   ),
   Place(
     id: 'airport',
