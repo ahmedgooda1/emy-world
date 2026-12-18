@@ -44,6 +44,7 @@ class Scene {
     this.floorNearHalf,
     this.floorFarHalf,
     this.floorCenterX,
+    this.zoomBias = 1.0,
   });
 
   final String id;
@@ -75,6 +76,10 @@ class Scene {
   final double? floorNearHalf;
   final double? floorFarHalf;
   final double? floorCenterX;
+
+  /// Extra zoom on top of the fit zoom. Interiors use it so the room is a
+  /// little larger than the screen and can be dragged around.
+  final double zoomBias;
 
   double get floorNear => floorNearZ ?? maxZ - 4;
   double get floorFar => floorFarZ ?? minZ + 4;
@@ -180,6 +185,7 @@ Scene interiorScene(Place place) {
     floorNearHalf: 58,
     floorFarHalf: 22,
     floorCenterX: 0,
+    zoomBias: 1.25,
     zones: <SceneZone>[
       SceneZone(
         id: 'hotspot',

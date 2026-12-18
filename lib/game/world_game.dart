@@ -236,7 +236,7 @@ class WorldGame extends FlameGame {
     // Never leave a cream band past the edge of the art: the plate has to
     // cover the viewport, then first person pushes in a little further.
     final double fill = math.max(size.x / w, size.y / h);
-    double zoom = math.max(_zoomFor(scene), fill);
+    double zoom = math.max(_zoomFor(scene), fill) * scene.zoomBias;
     if (firstPerson.value) zoom *= 1.25;
     if (!zoom.isFinite || zoom <= 0) return;
     final double halfW = size.x / zoom / 2;
