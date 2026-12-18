@@ -175,9 +175,6 @@ class WorldGame extends FlameGame {
     }
 
     camera.viewfinder.position = hero.position.clone();
-    if (!_loggedUpdate) {
-      _loggedUpdate = true;
-    }
     _pollGoal(dt);
     _pollProximity();
     _pollPosition(dt);
