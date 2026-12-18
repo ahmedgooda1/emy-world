@@ -126,6 +126,9 @@ const List<Place> places = <Place>[
     x: -104,
     z: -58,
     radius: 20,
+    interiorPlate: 'art/int_park.webp',
+    enterLabel: 'ادخل مدينة الملاهي',
+    hotspotLabel: 'اركب العجلة الكبيرة',
   ),
   Place(
     id: 'mall',
@@ -165,6 +168,9 @@ const List<Place> places = <Place>[
     x: -40,
     z: 128,
     radius: 14,
+    interiorPlate: 'art/int_rest.webp',
+    enterLabel: 'اقعد في المطعم',
+    hotspotLabel: 'اطلب أكل',
   ),
   Place(
     id: 'zoo',
@@ -173,6 +179,9 @@ const List<Place> places = <Place>[
     x: 80,
     z: 124,
     radius: 18,
+    interiorPlate: 'art/int_zoo.webp',
+    enterLabel: 'ادخل الحديقة',
+    hotspotLabel: 'شوف الطاووس',
   ),
   Place(
     id: 'station',
