@@ -84,6 +84,9 @@ const List<Place> places = <Place>[
   Place(
     id: 'dorm',
     name: 'المدينة الجامعية',
+    interiorPlate: 'art/int_dorm.webp',
+    enterLabel: 'ادخل الأوضة',
+    hotspotLabel: 'ذاكر شوية',
     blurb: 'المدينة الجامعية: عمارة طويلة بنور وبلكونات وشبابيك كتير.',
     x: 95,
     z: 42,
@@ -127,6 +130,9 @@ const List<Place> places = <Place>[
   Place(
     id: 'mall',
     name: 'مول إيمي',
+    interiorPlate: 'art/int_mall.webp',
+    enterLabel: 'ادخل المول',
+    hotspotLabel: 'اتفرج على المحلات',
     blurb: 'مول إيمي: هدوم وإكسسوارات تلبّسها لإيمي وتغيّر شكلها.',
     x: 26,
     z: 130,
@@ -135,6 +141,9 @@ const List<Place> places = <Place>[
   Place(
     id: 'nile',
     name: 'مرسى النيل',
+    interiorPlate: 'art/int_nile.webp',
+    enterLabel: 'اقعد على المرسى',
+    hotspotLabel: 'اتفرج على النيل',
     blurb: 'مرسى النيل: فلوكة بشراع تلف بيها وتشوف المعالم من المية.',
     x: 122,
     z: 44,
