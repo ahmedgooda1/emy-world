@@ -138,14 +138,17 @@ class WorldGame extends FlameGame {
 
     _units = where;
     camera.viewfinder.zoom = _zoomFor(next);
-    camera.viewfinder.position = hero.position.clone();
+    _placeCamera();
     onPosition(where.dx, where.dy);
   }
 
   @override
   void onGameResize(Vector2 size) {
     super.onGameResize(size);
-    if (_player != null) camera.viewfinder.zoom = _zoomFor(scene);
+    if (_player != null) {
+      camera.viewfinder.zoom = _zoomFor(scene);
+      _placeCamera();
+    }
   }
 
   @override
@@ -179,10 +182,29 @@ class WorldGame extends FlameGame {
       if (friend != null) friend.animate(dt, false, Facing.down);
     }
 
-    camera.viewfinder.position = hero.position.clone();
+    _placeCamera();
     _pollGoal(dt);
     _pollProximity();
     _pollPosition(dt);
+  }
+
+  /// Keeps the camera inside the painted plate, so no scene ever shows an
+  /// empty band past the edge of its art. On a plate bigger than the view it
+  /// pans with the hero; on a smaller one it centres.
+  void _placeCamera() {
+    final Actor? hero = _player;
+    if (hero == null) return;
+    final double zoom = _zoomFor(scene);
+    if (!zoom.isFinite || zoom <= 0) return;
+    final double halfW = size.x / zoom / 2;
+    final double halfH = size.y / zoom / 2;
+    final double w = scene.widthPx;
+    final double h = scene.heightPx;
+    double cx = hero.position.x;
+    double cy = hero.position.y;
+    cx = (w > halfW * 2) ? cx.clamp(halfW, w - halfW) : w / 2;
+    cy = (h > halfH * 2) ? cy.clamp(halfH, h - halfH) : h / 2;
+    camera.viewfinder.position = Vector2(cx, cy);
   }
 
   void _followCompanion(double dt, double speed) {
