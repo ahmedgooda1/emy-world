@@ -1,3 +1,5 @@
+import 'dart:ui' show Canvas;
+
 import 'package:flame/components.dart';
 import 'package:flame/sprite.dart';
 
@@ -23,6 +25,10 @@ class Actor extends SpriteComponent with HasGameReference<WorldGame> {
 
   final SpriteSheet sheet;
   Facing facing = Facing.down;
+
+  /// False while the first-person camera is on: the actor still walks, it just
+  /// is not drawn.
+  bool shown = true;
   double _clock = 0;
   int _frame = 0;
 
@@ -39,6 +45,12 @@ class Actor extends SpriteComponent with HasGameReference<WorldGame> {
       _frame = 0;
       _apply();
     }
+  }
+
+  @override
+  void render(Canvas canvas) {
+    if (!shown) return;
+    super.render(canvas);
   }
 
   void _apply() {

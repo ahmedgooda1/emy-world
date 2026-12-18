@@ -200,7 +200,7 @@ class WorldGame extends FlameGame {
   void _placeCamera() {
     final Actor? hero = _player;
     if (hero == null) return;
-    hero.visible = !firstPerson.value;
+    hero.shown = !firstPerson.value;
     final double zoom = _zoomFor(scene);
     if (!zoom.isFinite || zoom <= 0) return;
     final double halfW = size.x / zoom / 2;
