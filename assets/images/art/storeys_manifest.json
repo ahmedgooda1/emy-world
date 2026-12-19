@@ -1,5 +1,5 @@
 {
- "note": "Upper-storey tiles and rooftop caps for the 3D street, painted to sit above the facade plates: same gouache style, palette, one sun from the upper left, same grain. Every tile opens and closes with a real horizontal band (cornice at the very top edge, string course at the very bottom edge) so stacking reads as a floor band. No text, signs, people, animals, UI or border in any of them.",
+ "note": "Upper-storey tiles and rooftop caps for the 3D street, painted to sit above the facade plates: same gouache style, palette, one sun from the upper left, same grain. Every tile opens and closes with a real horizontal band (cornice at the very top edge, string course at the very bottom edge) so stacking reads as a floor band. No text, signs, people, animals, UI or border in any of them. Four more tiles added for the avenue: brick90, mashrabiya, unfinished, plaster_shutters.",
  "tiles": [
   {
    "id": "stone3",
@@ -112,6 +112,68 @@
     "rest"
    ],
    "fits_note": "by tone: nearest match first"
+  },
+  {
+   "id": "brick90",
+   "title": "Red brick, 1990s",
+   "file": "assets/images/art/storeys/brick90.webp",
+   "width": 1122,
+   "height": 1402,
+   "aspect": "4:5",
+   "kind": "three storeys",
+   "detail": "running-bond red brick, white aluminium windows, concrete balcony slabs, AC units, dusty blue tile band",
+   "tone": "brick red with pale concrete",
+   "fits": [
+    "brick90"
+   ],
+   "fits_note": "painted for this front"
+  },
+  {
+   "id": "mashrabiya",
+   "title": "Mashrabiya wood",
+   "file": "assets/images/art/storeys/mashrabiya.webp",
+   "width": 1122,
+   "height": 1402,
+   "aspect": "4:5",
+   "kind": "three storeys",
+   "detail": "ochre plaster with projecting turned-wood mashrabiya bays on carved corbels, narrow shuttered windows, one laundry line",
+   "tone": "ochre with deep brown wood",
+   "fits": [
+    "townhouse",
+    "mashrabiya_house"
+   ],
+   "fits_note": "painted for these fronts"
+  },
+  {
+   "id": "unfinished",
+   "title": "Unfinished brick and rebar",
+   "file": "assets/images/art/storeys/unfinished.webp",
+   "width": 1122,
+   "height": 1402,
+   "aspect": "4:5",
+   "kind": "three storeys",
+   "detail": "raw red brick, bare window openings, exposed concrete columns, rebar sprouting, abandoned render patches",
+   "tone": "raw brick and grey concrete",
+   "fits": [
+    "unfinished"
+   ],
+   "fits_note": "painted for this front; ends on a raw slab edge, so it takes no roof cap"
+  },
+  {
+   "id": "plaster_shutters",
+   "title": "Plaster and shutters",
+   "file": "assets/images/art/storeys/plaster_shutters.webp",
+   "width": 1122,
+   "height": 1402,
+   "aspect": "4:5",
+   "kind": "three storeys",
+   "detail": "warm ochre plaster, dark wooden louvred shutters in dusty green, narrow iron balconies, clean and quiet",
+   "tone": "warm ochre with dusty green",
+   "fits": [
+    "tailor",
+    "bookshop"
+   ],
+   "fits_note": "painted so these two do not come out flat above the shopfront"
   }
  ],
  "caps": [
