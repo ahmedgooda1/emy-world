@@ -1,0 +1,32 @@
+{
+ "note": "Villa إيمان as three painted plates: the street front, the courtyard and pool, and the living room. Same gouache style, palette, one sun from the upper left and grain as the street facade plates. Landscape 3:2, 1536x1024. The Arabic name on the front is composited by code with Tajawal-Bold (RTL), never painted by the image model.",
+ "entries": [
+  {
+   "id": "villa_front_wide",
+   "file": "assets/images/art/villa/villa_front_wide.webp",
+   "width": 1536,
+   "height": 1024,
+   "aspect": "3:2",
+   "use": "the villa street face, wide: whole front, courtyard wall, gate and a glimpse of the pool through it",
+   "notes": "name «فيلا إيمان» composited on a plaque on the courtyard wall left of the gate; the blank brass plate the painter left on the pillar is still visible below it as a letter plate"
+  },
+  {
+   "id": "villa_courtyard",
+   "file": "assets/images/art/villa/villa_courtyard.webp",
+   "width": 1536,
+   "height": 1024,
+   "aspect": "3:2",
+   "use": "the courtyard and pool view, standing at the pool: water in the foreground, the villa wall and windows across, gate pillar at the frame edge behind you",
+   "notes": "no text; gate is behind the viewer, so an exit marker belongs at the bottom edge of the frame"
+  },
+  {
+   "id": "villa_living",
+   "file": "assets/images/art/villa/villa_living.webp",
+   "width": 1536,
+   "height": 1024,
+   "aspect": "3:2",
+   "use": "the living room where Emy stands: sofa, shelves, desk, rug, window onto the courtyard",
+   "notes": "no text; window on the left looks onto the courtyard and the pool"
+  }
+ ]
+}
