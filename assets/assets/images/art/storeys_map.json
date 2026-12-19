@@ -1,0 +1,203 @@
+{
+ "note": "Which existing upper-storey tile and roof cap fits each of the thirty avenue blocks, by material first and tone second. Read off the painted plates themselves, not off the prompts. Four tiles are new (brick90, mashrabiya, unfinished, plaster_shutters); everything else uses the six tiles and two caps that already existed. A null tile means the plate has no upper floors in it; a null cap means the building's own roofline is already painted and a cap would be wrong.",
+ "tiles_new": [
+  "brick90",
+  "mashrabiya",
+  "unfinished",
+  "plaster_shutters"
+ ],
+ "tiles_existing": [
+  "stone3",
+  "apart70",
+  "plaster3",
+  "modern3",
+  "nileside",
+  "corner"
+ ],
+ "caps_existing": [
+  "roof_cairo",
+  "roof_modern"
+ ],
+ "entries": [
+  {
+   "id": "block60",
+   "tile": "apart70",
+   "cap": "roof_cairo",
+   "note": "faded plaster, green shutters, mashrabiya screens; apart70 is the same wall in the same light"
+  },
+  {
+   "id": "brick90",
+   "tile": "brick90",
+   "cap": "roof_cairo",
+   "note": "nothing existing is brick; new red-brick tile"
+  },
+  {
+   "id": "plaster40",
+   "tile": "stone3",
+   "cap": "roof_cairo",
+   "note": "warm cream dressed stone with iron balconies; stone3's tall windows and quoins fit the rounded corner bay"
+  },
+  {
+   "id": "townhouse",
+   "tile": "mashrabiya",
+   "cap": "roof_cairo",
+   "note": "plaster3 carries one mashrabiya screen but not a projecting bay; new tile matches the wood"
+  },
+  {
+   "id": "modern",
+   "tile": "modern3",
+   "cap": "roof_modern",
+   "note": "pale grey stone and glass, projecting balconies"
+  },
+  {
+   "id": "unfinished",
+   "tile": "unfinished",
+   "cap": null,
+   "note": "raw brick and rebar; the tile itself ends on a raw slab edge, so no cap - a parapet on this building would be wrong"
+  },
+  {
+   "id": "cornershops",
+   "tile": "apart70",
+   "cap": "roof_cairo",
+   "note": "warm cream, shutters, iron balconies"
+  },
+  {
+   "id": "roofterrace",
+   "tile": "apart70",
+   "cap": "roof_cairo",
+   "note": "turquoise two-storey house - no tile is turquoise; apart70 is the nearest in value, so this one will read slightly off if stacked"
+  },
+  {
+   "id": "balconytower",
+   "tile": "apart70",
+   "cap": "roof_cairo",
+   "note": "stacked concrete balconies and AC units, which is apart70's own detail"
+  },
+  {
+   "id": "oldvillasmall",
+   "tile": "stone3",
+   "cap": null,
+   "note": "cream villa with its own red tiled roof already in the plate; no cap needed"
+  },
+  {
+   "id": "shuttered_balconies",
+   "tile": "apart70",
+   "cap": "roof_cairo",
+   "note": "long balcony bands, laundry over the rails"
+  },
+  {
+   "id": "tileshop",
+   "tile": "apart70",
+   "cap": "roof_cairo",
+   "note": "cream plaster above the shopfront with green shutters and one iron balcony"
+  },
+  {
+   "id": "bakery",
+   "tile": "plaster3",
+   "cap": "roof_cairo",
+   "note": "ochre plaster, wooden shutters, wooden balcony"
+  },
+  {
+   "id": "pharmacy",
+   "tile": "plaster3",
+   "cap": "roof_cairo",
+   "note": "salmon-ochre wall, green shutters, iron balcony"
+  },
+  {
+   "id": "kiosk",
+   "tile": null,
+   "cap": null,
+   "note": "single-storey kiosk, sky and street behind it; there are no upper floors to tile"
+  },
+  {
+   "id": "hardware",
+   "tile": "plaster3",
+   "cap": "roof_cairo",
+   "note": "ochre plaster, AC unit, green shutters"
+  },
+  {
+   "id": "tailor",
+   "tile": "plaster_shutters",
+   "cap": "roof_cairo",
+   "note": "ochre plaster and wooden shutters; new calmer tile so the upper floors do not come out flat"
+  },
+  {
+   "id": "laundry",
+   "tile": "plaster3",
+   "cap": "roof_cairo",
+   "note": "ochre plaster, satellite dish, shutters"
+  },
+  {
+   "id": "bookshop",
+   "tile": "plaster_shutters",
+   "cap": "roof_cairo",
+   "note": "ochre plaster and shutters; new calmer tile, same reason as tailor"
+  },
+  {
+   "id": "mobileshop",
+   "tile": "plaster3",
+   "cap": "roof_cairo",
+   "note": "ochre plaster, balcony with plants, AC"
+  },
+  {
+   "id": "corner_balcony",
+   "tile": "stone3",
+   "cap": "roof_cairo",
+   "note": "cream stone with a rounded corner bay and stucco ornament"
+  },
+  {
+   "id": "mashrabiya_house",
+   "tile": "mashrabiya",
+   "cap": "roof_cairo",
+   "note": "two stacked mashrabiya bays; the new tile is painted for exactly this wall"
+  },
+  {
+   "id": "schoolgate",
+   "tile": null,
+   "cap": null,
+   "note": "single-storey gate and boundary wall; no upper floors"
+  },
+  {
+   "id": "garage",
+   "tile": "plaster3",
+   "cap": "roof_cairo",
+   "note": "ochre plaster above the workshop with a laundry line"
+  },
+  {
+   "id": "greengrocer",
+   "tile": "plaster3",
+   "cap": "roof_cairo",
+   "note": "ochre plaster, shutters, hanging plants"
+  },
+  {
+   "id": "pension",
+   "tile": "stone3",
+   "cap": "roof_cairo",
+   "note": "cream-grey stone, ornate window heads, iron balconies"
+  },
+  {
+   "id": "lowblock_wide",
+   "tile": "apart70",
+   "cap": "roof_cairo",
+   "note": "1960s wide low block, continuous balcony bands"
+  },
+  {
+   "id": "workshop_row_wide",
+   "tile": null,
+   "cap": "roof_cairo",
+   "note": "single storey under one long parapet; the cap alone finishes it"
+  },
+  {
+   "id": "wide_modern_avenue",
+   "tile": "modern3",
+   "cap": "roof_modern",
+   "note": "modern cream stone with glass; modern3 is cooler in tone than this plate, the one place the modern tile will not sit perfectly"
+  },
+  {
+   "id": "wide_colonial_avenue",
+   "tile": "stone3",
+   "cap": "roof_cairo",
+   "note": "1920s downtown stone, heavy cornice, shuttered tall windows"
+  }
+ ]
+}
