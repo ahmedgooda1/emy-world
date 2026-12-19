@@ -1,5 +1,5 @@
 {
- "note": "Villa إيمان as three painted plates: the street front, the courtyard and pool, and the living room. Same gouache style, palette, one sun from the upper left and grain as the street facade plates. Landscape 3:2, 1536x1024. The Arabic name on the front is composited by code with Tajawal-Bold (RTL), never painted by the image model.",
+ "note": "Villa إيمان as painted plates, all landscape 3:2 at 1536x1024, same gouache style, palette, one sun from the upper left and grain as the street facade plates. Street front, courtyard and pool, living room, plus the four other rooms: bedroom, kitchen, hall with the stair, bathroom. The Arabic name on the front is composited by code with Tajawal-Bold (RTL), never painted by the image model.",
  "entries": [
   {
    "id": "villa_front_wide",
@@ -27,6 +27,42 @@
    "aspect": "3:2",
    "use": "the living room where Emy stands: sofa, shelves, desk, rug, window onto the courtyard",
    "notes": "no text; window on the left looks onto the courtyard and the pool"
+  },
+  {
+   "id": "villa_bedroom",
+   "file": "assets/images/art/villa/villa_bedroom.webp",
+   "width": 1536,
+   "height": 1024,
+   "aspect": "3:2",
+   "use": "the room that should feel like a person; her posters, her mess",
+   "notes": "Emy's bedroom: single bed with a patchwork quilt, shutters half open, posters and prints with no lettering, a crowded desk, a wardrobe with a door ajar, clothes on a chair, shoes by the door. No text, no people."
+  },
+  {
+   "id": "villa_kitchen",
+   "file": "assets/images/art/villa/villa_kitchen.webp",
+   "width": 1536,
+   "height": 1024,
+   "aspect": "3:2",
+   "use": "ground floor kitchen; window looks onto the courtyard",
+   "notes": "Old Cairene kitchen: cream and faded blue wall tiles, a deep stone sink under a window onto the courtyard and pool, gas bottle stove, copper pans, a table with onions and lemons, a fridge with magnets. No text, no people."
+  },
+  {
+   "id": "villa_hall",
+   "file": "assets/images/art/villa/villa_hall.webp",
+   "width": 1536,
+   "height": 1024,
+   "aspect": "3:2",
+   "use": "the landing room: stair up, doors to the other rooms",
+   "notes": "Entrance hall off the veranda: chequered floor tiles, a brass lantern, a wide wooden stair on the right, three doors off the hall, console with telephone and keys, umbrella stand. No text, no people."
+  },
+  {
+   "id": "villa_bathroom",
+   "file": "assets/images/art/villa/villa_bathroom.webp",
+   "width": 1536,
+   "height": 1024,
+   "aspect": "3:2",
+   "use": "upstairs bathroom, plain and tiled",
+   "notes": "Plain old bathroom: white tiles gone cream with a blue border band, a claw-footed enamel bath under a frosted window, pedestal basin with a mirror cabinet, high-cistern toilet, wicker basket. No text, no people."
   }
  ]
 }

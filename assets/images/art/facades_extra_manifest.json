@@ -1,0 +1,105 @@
+{
+ "note": "Ten more street facades for the avenue, painted to match the 22 place plates exactly: same style block, same palette, same light, 4:5 portrait, 1122x1402. These are unnamed filler blocks - no place name, so no Arabic name is composited on them. Several carry a blank panel or blank brass plate, so a name can be added later by code without repainting.",
+ "entries": [
+  {
+   "id": "block60",
+   "file": "assets/images/art/facade_block60.webp",
+   "width": 1122,
+   "height": 1402,
+   "aspect": "4:5",
+   "kind": "residential",
+   "description": "1960s apartment block, balconies, some closed with mashrabiya screens, shutters in dusty green",
+   "blank_name_panel": false
+  },
+  {
+   "id": "brick90",
+   "file": "assets/images/art/facade_brick90.webp",
+   "width": 1122,
+   "height": 1402,
+   "aspect": "4:5",
+   "kind": "mixed-use",
+   "description": "1990s red-brick block, tiled ground floor, two shuttered shops with blank panels above",
+   "blank_name_panel": true
+  },
+  {
+   "id": "plaster40",
+   "file": "assets/images/art/facade_plaster40.webp",
+   "width": 1122,
+   "height": 1402,
+   "aspect": "4:5",
+   "kind": "residential",
+   "description": "1940s downtown building, art-deco corner bay, scrollwork balconies, blank brass plate by the door",
+   "blank_name_panel": true
+  },
+  {
+   "id": "townhouse",
+   "file": "assets/images/art/facade_townhouse.webp",
+   "width": 1122,
+   "height": 1402,
+   "aspect": "4:5",
+   "kind": "residential",
+   "description": "narrow three-storey old-Cairo townhouse, mashrabiya bay window, studded door, blank brass plate",
+   "blank_name_panel": true
+  },
+  {
+   "id": "modern",
+   "file": "assets/images/art/facade_modern.webp",
+   "width": 1122,
+   "height": 1402,
+   "aspect": "4:5",
+   "kind": "residential",
+   "description": "modern six-storey stone and glass block, projecting balconies, glass lobby with a blank signage band",
+   "blank_name_panel": true
+  },
+  {
+   "id": "unfinished",
+   "file": "assets/images/art/facade_unfinished.webp",
+   "width": 1122,
+   "height": 1402,
+   "aspect": "4:5",
+   "kind": "mixed-use",
+   "description": "unfinished top floor, raw brick and rebar, tiled ground floor with a blank panel and a closed workshop",
+   "blank_name_panel": true
+  },
+  {
+   "id": "cornershops",
+   "file": "assets/images/art/facade_cornershops.webp",
+   "width": 1122,
+   "height": 1402,
+   "aspect": "4:5",
+   "kind": "mixed-use",
+   "description": "corner block, three small shops with awnings and blank panels, flats above",
+   "blank_name_panel": true
+  },
+  {
+   "id": "roofterrace",
+   "file": "assets/images/art/facade_roofterrace.webp",
+   "width": 1122,
+   "height": 1402,
+   "aspect": "4:5",
+   "kind": "residential",
+   "description": "small turquoise two-storey house with a roof terrace, washing line, water tanks, pigeon coop",
+   "blank_name_panel": true
+  },
+  {
+   "id": "balconytower",
+   "file": "assets/images/art/facade_balconytower.webp",
+   "width": 1122,
+   "height": 1402,
+   "aspect": "4:5",
+   "kind": "residential",
+   "description": "1980s eight-storey tower of stacked concrete balconies, AC units, blank panel over the entrance",
+   "blank_name_panel": true
+  },
+  {
+   "id": "oldvillasmall",
+   "file": "assets/images/art/facade_oldvillasmall.webp",
+   "width": 1122,
+   "height": 1402,
+   "aspect": "4:5",
+   "kind": "residential",
+   "description": "small old villa behind a stone garden wall, three-arch veranda, red tiled roof, blank brass plate",
+   "blank_name_panel": true
+  }
+ ]
+}
