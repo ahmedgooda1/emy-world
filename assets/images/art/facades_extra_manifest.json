@@ -1,5 +1,5 @@
 {
- "note": "Thirty more street facades for the avenue, painted to match the 22 place plates exactly: same style block, same palette, same light. Twenty of them are 4:5 portrait at 1122x1402 like the place plates. Two (wide_modern_avenue, wide_colonial_avenue) are 3:2 at 1536x1024, painted as long wide buildings with both ends inside the frame, for the wider plots beside the villa; wide_block is true on those. Two more (lowblock_wide, workshop_row_wide) stay 4:5 but read as broad low masses rather than tall narrow towers. These are unnamed filler blocks, so no Arabic name is composited on them; blank_name_panel marks the ones that carry a blank panel or brass plate so a name can be added later by code without repainting.",
+ "note": "Thirty more street facades for the avenue, painted to match the 22 place plates exactly: same style block, same palette, same light. Twenty of them are 4:5 portrait at 1122x1402 like the place plates. Two (wide_modern_avenue, wide_colonial_avenue) are 3:2 at 1536x1024, painted as long wide buildings with both ends inside the frame, for the wider plots beside the villa; wide_block is true on those. Two more (lowblock_wide, workshop_row_wide) stay 4:5 but read as broad low masses rather than tall narrow towers. These are unnamed filler blocks, so no Arabic name is composited on them; blank_name_panel marks the ones that carry a blank panel or brass plate so a name can be added later by code without repainting. Twelve of the thirty (tileshop, bakery, pharmacy, kiosk, hardware, tailor, laundry, bookshop, greengrocer, mobileshop, garage, pension) carry a code-rendered Arabic shop name on the sign surface already painted into the plate; the other eighteen stay blank so the avenue keeps anonymous buildings.",
  "entries": [
   {
    "id": "block60",
@@ -121,7 +121,9 @@
    "kind": "mixed-use",
    "wide_block": false,
    "description": "tile and ceramics shop, racks of sample tiles leaning outside, boxes stacked on a handcart",
-   "blank_name_panel": true
+   "blank_name_panel": true,
+   "name": "سيراميك وأدوات صحية",
+   "sign": "Arabic name composited by code onto the sign panel / fascia / awning already painted on the plate"
   },
   {
    "id": "bakery",
@@ -132,7 +134,9 @@
    "kind": "mixed-use",
    "wide_block": false,
    "description": "old neighbourhood bakery, brick oven glowing at the back, trays of flat bread, flour dust on the pavement",
-   "blank_name_panel": true
+   "blank_name_panel": true,
+   "name": "فرن الحاج سيد",
+   "sign": "Arabic name composited by code onto the sign panel / fascia / awning already painted on the plate"
   },
   {
    "id": "pharmacy",
@@ -143,7 +147,9 @@
    "kind": "mixed-use",
    "wide_block": false,
    "description": "small pharmacy, glass window of boxes and bottles, blank green illuminated light box",
-   "blank_name_panel": true
+   "blank_name_panel": true,
+   "name": "صيدلية النور",
+   "sign": "Arabic name composited by code onto the sign panel / fascia / awning already painted on the plate"
   },
   {
    "id": "kiosk",
@@ -154,7 +160,9 @@
    "kind": "mixed-use",
    "wide_block": false,
    "description": "corner kiosk of painted wood and corrugated metal, serving hatch, drinks fridge, crates, magazine rack with no lettering",
-   "blank_name_panel": true
+   "blank_name_panel": true,
+   "name": "كشك عم صابر",
+   "sign": "Arabic name composited by code onto the sign panel / fascia / awning already painted on the plate"
   },
   {
    "id": "hardware",
@@ -165,7 +173,9 @@
    "kind": "mixed-use",
    "wide_block": false,
    "description": "hardware shop overflowing onto the pavement, coils of hose, buckets, pipes, hand tools on a board",
-   "blank_name_panel": true
+   "blank_name_panel": true,
+   "name": "حدايد ومواسير",
+   "sign": "Arabic name composited by code onto the sign panel / fascia / awning already painted on the plate"
   },
   {
    "id": "tailor",
@@ -176,7 +186,9 @@
    "kind": "mixed-use",
    "wide_block": false,
    "description": "tailor, treadle sewing machine in the window, bolts of fabric, tailor dummy",
-   "blank_name_panel": true
+   "blank_name_panel": true,
+   "name": "ترزي الأستاذ رفعت",
+   "sign": "Arabic name composited by code onto the sign panel / fascia / awning already painted on the plate"
   },
   {
    "id": "laundry",
@@ -187,7 +199,9 @@
    "kind": "mixed-use",
    "wide_block": false,
    "description": "laundry and dry cleaner, shirts on a rail behind the glass, press, steam pipe venting above the awning",
-   "blank_name_panel": true
+   "blank_name_panel": true,
+   "name": "دراي كلين",
+   "sign": "Arabic name composited by code onto the sign panel / fascia / awning already painted on the plate"
   },
   {
    "id": "bookshop",
@@ -198,7 +212,9 @@
    "kind": "mixed-use",
    "wide_block": false,
    "description": "bookshop with a deep window of books stacked flat and upright, spines turned away, second-hand table outside",
-   "blank_name_panel": true
+   "blank_name_panel": true,
+   "name": "مكتبة الأمل",
+   "sign": "Arabic name composited by code onto the sign panel / fascia / awning already painted on the plate"
   },
   {
    "id": "mobileshop",
@@ -209,7 +225,9 @@
    "kind": "mixed-use",
    "wide_block": false,
    "description": "phone shop with a glass front, rows of handsets, blank illuminated panel above",
-   "blank_name_panel": true
+   "blank_name_panel": true,
+   "name": "موبايلات",
+   "sign": "Arabic name composited by code onto the sign panel / fascia / awning already painted on the plate"
   },
   {
    "id": "corner_balcony",
@@ -253,7 +271,9 @@
    "kind": "mixed-use",
    "wide_block": false,
    "description": "car repair garage, shutter half up, car on the ramp, tyres, oil drums, oil stains on the pavement",
-   "blank_name_panel": true
+   "blank_name_panel": true,
+   "name": "ورشة سمكرة",
+   "sign": "Arabic name composited by code onto the sign panel / fascia / awning already painted on the plate"
   },
   {
    "id": "greengrocer",
@@ -264,7 +284,9 @@
    "kind": "mixed-use",
    "wide_block": false,
    "description": "greengrocer, produce in tilted crates on stands, mint and coriander hanging, scales on the counter",
-   "blank_name_panel": true
+   "blank_name_panel": true,
+   "name": "خضار وفاكهة",
+   "sign": "Arabic name composited by code onto the sign panel / fascia / awning already painted on the plate"
   },
   {
    "id": "pension",
@@ -275,7 +297,9 @@
    "kind": "mixed-use",
    "wide_block": false,
    "description": "small downtown pension, deep entrance with a glass fanlight, green awning, blank brass plate and hanging sign",
-   "blank_name_panel": true
+   "blank_name_panel": true,
+   "name": "بنسيون النيل",
+   "sign": "Arabic name composited by code onto the sign panel / fascia / awning already painted on the plate"
   },
   {
    "id": "lowblock_wide",
